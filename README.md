@@ -1,5 +1,7 @@
 # Synaptopodin enables directional mechanoadaptation of integrin-based adhesions — simulation code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25438489.svg)](https://doi.org/10.5281/zenodo.25438489)
+
 Computational model of cell detachment under perpendicular (normal) load for
 Qu *et al.*, *Synaptopodin enables directional mechanoadaptation of integrin-based adhesions*.
 
@@ -134,4 +136,11 @@ Released under the MIT License — see [LICENSE](LICENSE).
 ## 7. Citation
 
 If you use this code, please cite Qu *et al.*, *Synaptopodin enables directional
-mechanoadaptation of integrin-based adhesions* (and this repository).
+mechanoadaptation of integrin-based adhesions*, and the archived code:
+
+> Qu, C. *et al.* Simulation code for: Synaptopodin enables directional
+> mechanoadaptation of integrin-based adhesions (v1.0.0). Zenodo.
+> https://doi.org/10.5281/zenodo.25438489
+
+This DOI refers permanently to release v1.0.0, the version used in the article.
+Full citation metadata are in [CITATION.cff](CITATION.cff).
