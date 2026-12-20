@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it using the metadata below, together with the associated article."
+type: software
+title: "Simulation code for: Synaptopodin enables directional mechanoadaptation of integrin-based adhesions"
+abstract: >-
+  MATLAB and Python code for a computational model of cell detachment under
+  perpendicular load, in which stress fibers load integrin bonds that fail
+  through a catch-slip off-rate. Reproduces Figure 5b-d, Supplementary
+  Tables 2-3, and Supplementary Figure 15 of the associated article.
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/kenny003003/Synaptopodin-enables-directional-mechanoadaptation-of-integrin-based-adhesions"
+keywords:
+  - synaptopodin
+  - podocyte
+  - integrin
+  - catch-slip bond
+  - mechanobiology
+  - Monte Carlo simulation
+authors:
+  - family-names: "Qu"
+    given-names: "Chengqing"
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Huang"
+    given-names: "Yuxuan"
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Jiang"
+    given-names: "Shumeng"
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Peng"
+    given-names: "Xiangjun"
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Huang"
+    given-names: "Yin-Yuan"
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Puapatanakul"
+    given-names: "Pongpratch"
+    affiliation: "Division of Nephrology, Department of Medicine, WashU Medicine, St. Louis"
+  - family-names: "Xue"
+    given-names: "Zhiyang"
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Brathwaite"
+    given-names: "Kaye"
+    affiliation: "Division of Nephrology, Department of Medicine, WashU Medicine, St. Louis"
+  - family-names: "Langner"
+    given-names: "Ewa"
+    affiliation: "Nephrology Division, Department of Internal Medicine, University of Texas Southwestern Medical Center"
+  - family-names: "Penn"
+    given-names: "Ethan"
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Espinosa"
+    given-names: "Horacio D."
+    affiliation: "Department of Mechanical Engineering, Northwestern University"
+  - family-names: "Halabi"
+    given-names: "Carmen"
+    affiliation: "Division of Nephrology, Hypertension, & Apheresis, Department of Pediatrics, WashU Medicine, St. Louis"
+  - family-names: "Elson"
+    given-names: "Elliot L."
+    affiliation: "Department of Biochemistry and Molecular Biophysics, WashU Medicine, St. Louis"
+  - family-names: "Miner"
+    given-names: "Jeffrey H."
+    affiliation: "Division of Nephrology, Department of Medicine, WashU Medicine, St. Louis"
+  - family-names: "Genin"
+    given-names: "Guy M."
+    affiliation: "NSF Science and Technology Center for Engineering Mechanobiology, Washington University in St. Louis"
+  - family-names: "Suleiman"
+    given-names: "Hani Y."
+    affiliation: "Nephrology Division, Department of Internal Medicine, University of Texas Southwestern Medical Center"
