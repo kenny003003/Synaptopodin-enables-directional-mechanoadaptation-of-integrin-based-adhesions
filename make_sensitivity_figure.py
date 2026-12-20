@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate Supplementary Figure 15 (parameter sensitivity) at the PHYSICAL
-baseline. Panel (a): local OAT S_WT (uniform +/-10%, results_local_OAT.csv).
-Panel (b): Sobol S1/ST (results_sobol.csv). Matches the original image26.png style
-and 1003x408 aspect. Writes sensitivity_figure.png."""
+"""Draw Supplementary Figure 15 (parameter sensitivity) from the output of
+sensitivity_analysis.py. Panel (a): local sensitivity S_WT (+/-10%,
+results_local_OAT.csv). Panel (b): Sobol S1/ST with 95% intervals
+(results_sobol.csv). Writes sensitivity_figure.png."""
 import numpy as np, pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -34,8 +34,12 @@ axA.text(-0.17,1.02,"a",transform=axA.transAxes,fontsize=15,fontweight="bold",va
 
 # ---- panel (b): Sobol ----
 yb=np.arange(len(sob)); hh=0.38
-axB.barh(yb-hh/2,sob.S1,height=hh,color=GREEN,label=r"$S_1$ (first-order)")
-axB.barh(yb+hh/2,sob.ST,height=hh,color=ORANGE,label=r"$S_T$ (total-effect)")
+axB.barh(yb-hh/2,sob.S1,height=hh,color=GREEN,
+         xerr=[sob.S1-sob.S1_lo,sob.S1_hi-sob.S1],error_kw=dict(lw=0.8,ecolor="0.3"),
+         label=r"$S_1$ (first-order)")
+axB.barh(yb+hh/2,sob.ST,height=hh,color=ORANGE,
+         xerr=[sob.ST-sob.ST_lo,sob.ST_hi-sob.ST],error_kw=dict(lw=0.8,ecolor="0.3"),
+         label=r"$S_T$ (total-effect)")
 axB.axvline(0,color="0.35",lw=0.8)
 axB.set_yticks(yb); axB.set_yticklabels(sob.param,fontsize=9.5)
 axB.invert_yaxis()

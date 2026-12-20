@@ -25,12 +25,12 @@ and sources are listed in **Supplementary Table 1**.
 
 | Component | Used for | Version tested |
 |---|---|---|
-| MATLAB | Figure 5b–d (`.m` scripts) | R2020b or later (no toolboxes required for the canonical scripts) |
-| Python | Sensitivity analysis (`.py` scripts) | 3.9 – 3.12 (tested on 3.12.2) |
+| MATLAB | Figure 5b–d (`.m` scripts) | R2023b (no toolboxes required for the canonical scripts) |
+| Python | Sensitivity analysis (`.py` scripts) | 3.12.2 |
 | numpy | numerics | 2.4.4 |
 | pandas | tables / CSV I/O | 3.0.2 |
 | matplotlib | plotting | 3.10.0 |
-| openpyxl | reading/writing `.xlsx` (optional) | any recent |
+| openpyxl | opening `figure5b_curve_data.xlsx` in Python (optional) | any recent |
 
 **Operating systems:** platform-independent (pure MATLAB / pure Python).
 Tested on macOS (Darwin 25.x). Expected to run unchanged on Linux and Windows.
@@ -61,7 +61,7 @@ python3 make_sensitivity_figure.py
 ```
 
 **Expected output:** `sensitivity_figure.png` — a two-panel bar chart. Panel (a)
-local one-at-a-time sensitivity, panel (b) Sobol indices. The baseline off-rate
+local one-at-a-time sensitivity, panel (b) Sobol indices with 95% intervals. The baseline off-rate
 `k_off0` and the shear-protection Hill exponent `n` are the two most influential
 parameters; the pre-tension `F0`, linkage stiffness `k0`, and slip-amplification
 scale `K0` are negligible. **Expected run time:** a few seconds.
@@ -73,9 +73,16 @@ python3 sensitivity_analysis.py        # writes results_local_OAT.csv, results_s
 ```
 
 **Expected output** (operating point where the knockout reaches ≈50% detachment):
-`k_off0` ≈ +9.7 and `n` ≈ −8.0 as the largest local elasticities, and Sobol
-total-effect indices `k_off0` ≈ 0.60, `n` ≈ 0.47 with all others ≤ 0.08.
-**Expected run time:** ≈ 5–8 min on a normal desktop.
+operating force F ≈ 109.7 with WT ≈ 16.7% and KO ≈ 49.5% detached; `k_off0` ≈ +10.1
+and `n` ≈ −8.0 as the largest local elasticities; Sobol total-effect indices
+`k_off0` ≈ 0.55 and `n` ≈ 0.49, with all others below 0.09.
+**Expected run time:** ≈ 40 min on an 11-core desktop (it uses all cores but one;
+fewer cores take proportionally longer). For a quick check, reduce `B_OAT`,
+`NB_SOBOL`, and `R_SOBOL` at the top of the script.
+
+**Convergence:** the force balance is iterated at every timestep until the residual
+is below 10⁻⁹ of the applied force. The script prints the largest residual at the
+end and stops with an error if any solve misses the tolerance.
 
 ## 4. Instructions for use
 
@@ -85,19 +92,18 @@ top of a script (cell geometry, `C`, force levels, replicate counts) and run it.
 
 **Reproduction of the published computational results**
 
-| Script | Reproduces | Approx. run time |
-|---|---|---|
-| `aspect_ratio_sweep.m` | Fig. 5b — aspect-ratio change under perpendicular load (WT vs KO) | a few minutes |
-| `barplot.m` | Fig. 5c — attachment rate vs applied force (WT vs KO) | a few minutes |
-| `rose_diagram.m` | Fig. 5d — angular distribution of surviving bonds | a few minutes |
-| `sensitivity_analysis.py` | Supplementary Tables 2 & 3 — local + Sobol sensitivity | ≈ 5–8 min |
-| `make_sensitivity_figure.py` | Supplementary Fig. 15 | seconds |
+| Script | Reproduces | Writes | Run time |
+|---|---|---|---|
+| `aspect_ratio_sweep.m` | Fig. 5b — aspect-ratio change under perpendicular load (WT vs KO) | `aspect_ratio_sweep.png`, `figure5b_curve_data.xlsx` | ≈ 1 min |
+| `barplot.m` | Fig. 5c — attachment rate vs applied force (WT vs KO) | `barplot.png` | ≈ 1 min |
+| `rose_diagram.m` | Fig. 5d — angular distribution of surviving bonds | `rose_diagram.png` | < 1 min |
+| `sensitivity_analysis.py` | Supplementary Tables 2 & 3 — local + Sobol sensitivity | `results_local_OAT.csv`, `results_sobol.csv` | ≈ 40 min |
+| `make_sensitivity_figure.py` | Supplementary Fig. 15 | `sensitivity_figure.png` | seconds |
 
-Each MATLAB script writes a `.png` of its figure; `aspect_ratio_sweep.m` also
-exports the two-curve data to `figure5b_curve_data.xlsx` (a copy is included as
-example output). Run times scale with the replicate counts (`N_TRIALS`,
-`N_SETS`, `N_CELLS_PER_SET`, `R`) set at the top of each script; reduce them for
-a faster check.
+The `.csv` and `.xlsx` files are included in the repository as example output and
+are overwritten when the scripts are run; the `.png` files are created by the
+scripts. Run times scale with the replicate counts set at the top of each script
+(`N_TRIALS`, `N_SETS`, `N_CELLS_PER_SET`; `B_OAT`, `NB_SOBOL`, `R_SOBOL`).
 
 ## 5. Repository contents
 

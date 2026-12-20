@@ -168,8 +168,8 @@ for ci = 1:length(C_VALUES)
     export_T.([tg '_CI95low']) = mu - 1.96*sem;
     export_T.([tg '_CI95high']) = mu + 1.96*sem;
 end
-writetable(export_T, "panelB_curve_data.xlsx");
-fprintf("Saved panelB_curve_data.xlsx (%d rows)\n", height(export_T));
+writetable(export_T, "figure5b_curve_data.xlsx");
+fprintf("Saved figure5b_curve_data.xlsx (%d rows)\n", height(export_T));
 
 
 %% === HELPER FUNCTIONS ===

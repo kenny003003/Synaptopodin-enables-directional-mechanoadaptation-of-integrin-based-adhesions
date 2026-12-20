@@ -1,6 +1,6 @@
 clear; close all; clc;
 
-%% === PARAMETERS (Matched to parameter_sweep_v3) ===
+%% === PARAMETERS ===
 % 1. Force Groups
 F_BASE = 6;
 FORCE_RATIOS = [1, 3.5, 15]; 
@@ -20,12 +20,12 @@ COND_COLORS = [0.4 0.7 1.0;  % Light Blue
 % 3. Simulation Control
 N_SETS = 20;                % Sets of data points (for error bars)
 N_CELLS_PER_SET = 50;       % Cells per set (Total = 20*50 = 1000 cells)
-N_FIBERS = 50;              % *** FIXED: Changed from 100 to 50 to match v3 ***
+N_FIBERS = 50;              % Fibers per cell
 DETACH_THRESHOLD = 0.05;
 MAX_TIMESTEPS = 250;
 DT = 0.01;
 
-% 4. Physical Constants (Matched to v3)
+% 4. Physical Constants (Supplementary Table 1)
 r0 = 0.3; h = 0.1; k0 = 1000000; F0 = 2.5;
 k_off0 = 0.8; N0 = 2.5; K_s = 2.5; K_0 = 2.5; n_exp = 1.1; m_exp = 4;
 
@@ -49,7 +49,7 @@ for f_idx = 1:length(FORCE_RATIOS)
         AR_val = CONDITIONS(c_idx, 2);
         
         % Geometry Setup (Constant Area)
-        % Logic from v3: AR > 1.5 is polarized
+        % AR > 1.5 is polarized
         if AR_val > 1.5
             polarization = 0.7; 
         else
